@@ -24,11 +24,11 @@ from telegram.ext import (
 
 logging.basicConfig(level=logging.INFO)
 
-BOT_TOKEN = os.environ[“BOT_TOKEN”]
+BOT_TOKEN = os.environ["BOT_TOKEN"]
 
-SOURCE_CHAT_ID = int(os.environ[“SOURCE_CHAT_ID”])
+SOURCE_CHAT_ID = int(os.environ["SOURCE_CHAT_ID"])
 
-DEST_CHAT_ID = int(os.environ[“DEST_CHAT_ID”])
+DEST_CHAT_ID = int(os.environ["DEST_CHAT_ID"])
 
 class HealthHandler(BaseHTTPRequestHandler):
 
@@ -38,7 +38,7 @@ class HealthHandler(BaseHTTPRequestHandler):
 
         self.end_headers()
 
-        self.wfile.write(b”Bot is running!”)
+        self.wfile.write(b"Bot is running!")
 
     def log_message(self, *args):
 
@@ -48,9 +48,9 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     await update.effective_message.reply_text(
 
-        “Welcome to Punjabi Auto Forward Bot!\n”
+        "Welcome to Punjabi Auto Forward Bot!\n"
 
-        “Bot is running.”
+        "Bot is running."
 
     )
 
@@ -58,19 +58,19 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     await update.effective_message.reply_text(
 
-        “Punjabi Auto Forward Bot\n”
+        "Punjabi Auto Forward Bot\n"
 
-        “/start - Start Bot\n”
+        "/start - Start Bot\n"
 
-        “/help - Help\n”
+        "/help - Help\n"
 
-        “/status - Check Bot Status”
+        "/status - Check Bot Status"
 
     )
 
 async def status(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
-    await update.effective_message.reply_text(“Bot is Online!”)
+    await update.effective_message.reply_text("Bot is Online!")
 
 async def forward_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
@@ -94,23 +94,23 @@ async def forward_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     except Exception:
 
-        logging.exception(“Forwarding failed”)
+        logging.exception("Forwarding failed")
 
 def main():
 
-    port = int(os.environ.get(“PORT”, 10000))
+    port = int(os.environ.get("PORT", 10000))
 
-    server = HTTPServer((“0.0.0.0”, port), HealthHandler)
+    server = HTTPServer(("0.0.0.0", port), HealthHandler)
 
     Thread(target=server.serve_forever, daemon=True).start()
 
     app = Application.builder().token(BOT_TOKEN).build()
 
-    app.add_handler(CommandHandler(“start”, start))
+    app.add_handler(CommandHandler("start", start))
 
-    app.add_handler(CommandHandler(“help”, help_command))
+    app.add_handler(CommandHandler("help", help_command))
 
-    app.add_handler(CommandHandler(“status”, status))
+    app.add_handler(CommandHandler("status", status))
 
     app.add_handler(
 
@@ -118,9 +118,10 @@ def main():
 
     )
 
-    logging.info(“Bot started”)
+    logging.info("Bot started")
 
     app.run_polling()
 
-if __name == "__main__":
-main()
+if __name__ == "__main__":
+
+    main()
